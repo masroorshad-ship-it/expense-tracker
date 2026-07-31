@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Expense Tracker</title>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#2563eb">
+<link rel="manifest" href="manifest.json">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>Expenses</h1>
+  <div id="totalBox">
+    <span id="totalLabel">Total</span>
+    <span id="totalValue">₹0.00</span>
+  </div>
+</header>
+
+<main>
+  <form id="expenseForm">
+    <input type="hidden" id="editId">
+    <div class="row">
+      <label>
+        Date
+        <input type="date" id="date" required>
+      </label>
+      <label>
+        Amount
+        <input type="number" id="amount" step="0.01" min="0" placeholder="0.00" required>
+      </label>
+    </div>
+    <div class="row">
+      <label>
+        Mode of payment
+        <select id="mode" required>
+          <option value="Cash">Cash</option>
+          <option value="Card">Card</option>
+          <option value="UPI">UPI</option>
+          <option value="Bank Transfer">Bank Transfer</option>
+          <option value="Wallet">Wallet</option>
+          <option value="Other">Other</option>
+        </select>
+      </label>
+      <label>
+        Purpose
+        <input type="text" id="purpose" placeholder="e.g. Groceries" required>
+      </label>
+    </div>
+    <div class="row actions">
+      <button type="submit" id="submitBtn">Add Expense</button>
+      <button type="button" id="cancelEditBtn" class="secondary hidden">Cancel</button>
+    </div>
+  </form>
+
+  <div class="toolbar">
+    <label>
+      Month
+      <select id="monthFilter">
+        <option value="all">All</option>
+      </select>
+    </label>
+    <div class="toolbar-buttons">
+      <button type="button" id="exportCsvBtn" class="secondary">Export CSV</button>
+      <button type="button" id="exportJsonBtn" class="secondary">Export JSON</button>
+      <label class="file-btn secondary">
+        Import
+        <input type="file" id="importInput" accept=".csv,.json" hidden>
+      </label>
+    </div>
+  </div>
+
+  <ul id="expenseList"></ul>
+  <p id="emptyState" class="hidden">No expenses yet. Add your first one above.</p>
+</main>
+
+<script src="app.js"></script>
+</body>
+</html>
